@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GPA & CGPA Calculator</title>
+    <link rel="stylesheet" href="gpa.css">
+</head>
+<body>
+    <img src="qw.png">
+    <h1>GPA Calculator</h1>
+    <div class="container">
+        <!-- Student Registration -->
+        <h2>Student Registration</h2>
+        <div id="registrationForm">
+            <label for="studentId">Student ID:</label>
+            <input type="text" id="studentId" placeholder="Enter your student ID">
+            
+            <label for="studentName">Full Name:</label>
+            <input type="text" id="studentName" placeholder="Enter your full name">
+            
+            <label for="studentEmail">Email:</label>
+            <input type="email" id="studentEmail" placeholder="Enter your email">
+            
+            <button onclick="registerStudent()">Register</button>
+        </div>
+
+        <div id="studentInfo" style="display: none;">
+            <h3>Welcome, <span id="displayName"></span>!</h3>
+            <p>Student ID: <span id="displayId"></span></p>
+            <button onclick="loadStudentData()">Load My Data</button>
+        </div>
+
+        <!-- Semester GPA -->
+        <h2>Semester GPA</h2>
+        <label for="semesterName">Semester Name:</label>
+        <input type="text" id="semesterName" placeholder="e.g., Fall 2024">
+        
+        <label for="courseCount">Number of Courses:</label>
+        <input type="number" id="courseCount" min="1" placeholder="Enter number of courses">
+
+        <button onclick="calculateGPA()">Calculate GPA</button>
+        <button onclick="saveSemesterData()" id="saveSemesterBtn" style="display: none;">Save Semester Data</button>
+
+        <div class="results" id="gpaResult"></div>
+
+        <hr>
+
+        <!-- CGPA -->
+        <h2>CGPA</h2>
+        <div class="results" id="cgpaResult">
+            <button onclick="calculateCGPA()">Calculate CGPA</button>
+            <div id="cgpaDisplay"></div>
+        </div>
+    </div>
+    <script src="gpa.js"></script>
+</body>
+</html>
